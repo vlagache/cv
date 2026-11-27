@@ -4,7 +4,11 @@ import puppeteer from "puppeteer"
 
 const fileName = "cv-vincent-lagache.pdf"
 
-const browser = await puppeteer.launch()
+// Sur GitHub Actions (Ubuntu 24.04), le bac à sable de Chrome est bloqué :
+// on le désactive uniquement là-bas. La page ouverte est la nôtre, en local.
+const browser = await puppeteer.launch({
+    args: process.env.CI ? ["--no-sandbox"] : [],
+})
 const page = await browser.newPage()
 await page.goto("http://localhost:5173/cv/", { waitUntil: "networkidle0" })
 await page.evaluate(() => document.fonts.ready)
