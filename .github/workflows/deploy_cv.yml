@@ -24,29 +24,17 @@ jobs:
             - name: Install dependencies 🔧
               run: npm install
 
-            - name: Run tests and generate coverage report 📂
-              run: npm run coverage
+            - name: Install Times New Roman equivalent font 🔤
+              run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation
 
-            - name: Create last update date file 📄
-              run: echo "$(TZ='Europe/Paris' date +"%Y-%m-%d")" > src/assets/data/last_update_date.txt
+            - name: Start server for pdf generation 🌐
+              run: npm run dev &
 
-            - name: Start server in dark mode for pdf generation 🌐
-              run: VITE_THEME_MODE=dark VITE_SKELETON_MODE_ACTIVATED=false npm run dev &
-
-            - name: Generate pdf dark theme 🌘
-              run: node scripts/generatePdf.js dark
-
-            - name: Kill any process using port 5173 🚫
+            - name: Generate pdf 📄
               run: |
-                  lsof -ti:5173 | xargs kill -9 || true
-                  sleep 10
+                  for i in $(seq 1 30); do curl -sf http://localhost:5173/cv/ > /dev/null && break; sleep 1; done
+                  npm run pdf
 
-            - name: Start server in light mode for pdf generation 🌐
-              run: VITE_THEME_MODE=light VITE_SKELETON_MODE_ACTIVATED=false VITE_PORT=5173 npm run dev &
-
-            - name: Generate pdf light theme 🌞
-              run: node scripts/generatePdf.js light
-    
             - name: Build the project 🔨
               run: npm run build
 

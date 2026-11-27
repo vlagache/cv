@@ -1,15 +1,28 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/Svelte-5.1.12-f5a97f?style=for-the-badge&logo=svelte&logoColor=white&labelColor=1E1E2E" alt="Svelte version badge">
-  <img src="https://img.shields.io/badge/TailwindCSS-3.4.14-8bd5ca?style=for-the-badge&logo=tailwind-css&logoColor=white&labelColor=1E1E2E" alt="Tailwind CSS version badge">
-  <img src="https://img.shields.io/badge/Vitest-2.1.4-c6a0f6?style=for-the-badge&logo=vitest&logoColor=white&labelColor=1E1E2E" alt="Vitest version badge">
-</p>
+# CV de Vincent Lagache
 
+Une page HTML simple, en ligne ici : https://vlagache.github.io/cv/
 
-![my_cv](cv.png)
+![Aperçu du CV](cv.png)
 
-This is just my CV deployed on GitHub Pages and available at: https://vlagache.github.io/cv/
+- Le contenu est dans `index.html`.
+- La mise en page est dans `style.css`.
+
+## Lancer en local
 
 ```
 npm install
 npm run dev
 ```
+
+La page est servie sur http://localhost:5173/cv/ et se recharge à chaque modification.
+
+Pour refaire le PDF en local (avec `npm run dev` lancé dans un autre terminal) :
+
+```
+npm run pdf
+```
+
+## Mettre en ligne
+
+Un `git push` sur `master` suffit : GitHub Actions génère le PDF
+(`scripts/generatePdf.js`), construit le site et le publie sur GitHub Pages.

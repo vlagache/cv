@@ -1,23 +1,299 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
     <head>
         <meta charset="UTF-8" />
-        <link rel="icon" type="image/svg+xml" href="/vite.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap"
-            rel="stylesheet"
+        <meta
+            name="description"
+            content="Vincent Lagache, développeur Python senior freelance, IA et finance. Disponible pour des missions data et IA."
         />
-        <link
-            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap"
-            rel="stylesheet"
+        <link rel="canonical" href="https://vlagache.github.io/cv/" />
+
+        <!-- Aperçu affiché quand le lien est partagé (LinkedIn, X, messageries). -->
+        <meta property="og:type" content="profile" />
+        <meta property="og:locale" content="fr_FR" />
+        <meta property="og:url" content="https://vlagache.github.io/cv/" />
+        <meta property="og:title" content="Vincent Lagache — Développeur Python senior freelance, IA et finance" />
+        <meta
+            property="og:description"
+            content="Développeur Python senior, créateur de Before Invest. Disponible pour des missions data et IA en freelance, idéalement dans la finance."
         />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:site" content="@vlagch" />
+
+        <!-- Fiche « personne » lue par Google. -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": "Vincent Lagache",
+                "jobTitle": "Développeur Python senior freelance — IA et finance",
+                "url": "https://vlagache.github.io/cv/",
+                "address": { "@type": "PostalAddress", "addressLocality": "Bordeaux", "addressCountry": "FR" },
+                "knowsAbout": ["Python", "Django", "IA", "LLM", "MCP", "RAG", "XBRL", "Données financières"],
+                "founder": { "@type": "Organization", "name": "Before Invest", "url": "https://before-invest.com" },
+                "sameAs": ["https://www.linkedin.com/in/vincent-lagache/", "https://x.com/vlagch"]
+            }
+        </script>
+
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-        <title>CV Vincent Lagache</title>
+        <link rel="stylesheet" href="/style.css" />
+        <title>Vincent Lagache — Développeur Python senior freelance, IA et finance</title>
     </head>
     <body>
-        <div id="app"></div>
-        <script type="module" src="/src/main.ts"></script>
+        <!--
+            Tout le contenu du CV est dans ce fichier.
+            Les deux dates (bas de page, nom du PDF) sont ajoutées
+            automatiquement : voir vite.config.js.
+        -->
+        <main>
+            <header>
+                <div>
+                    <h1>Vincent Lagache</h1>
+                    <p class="title">Développeur Python senior freelance — IA et finance</p>
+                </div>
+                <p class="contact">
+                    Bordeaux · 100 % télétravail<br />
+                    <a href="mailto:v1.lagache@gmail.com">v1.lagache@gmail.com</a><br />
+                    06.86.56.07.77
+                </p>
+            </header>
+
+            <nav>
+                <span class="links">
+                    <a href="https://before-invest.com">before-invest.com</a>
+                    <span>·</span>
+                    <a href="https://www.linkedin.com/in/vincent-lagache/">LinkedIn</a>
+                    <span>·</span>
+                    <a href="https://x.com/vlagch">X (@vlagch)</a>
+                </span>
+                <a class="pdf" href="cv-vincent-lagache.pdf" download="cv-vincent-lagache-__PDF_DATE__.pdf"
+                    >Télécharger en PDF</a
+                >
+            </nav>
+
+            <section class="intro">
+                <p>
+                    Développeur Python senior avec six ans d'expérience, j'ai conçu, développé et mis en
+                    production seul Before Invest (<a href="https://before-invest.com">before-invest.com</a>),
+                    une plateforme d'analyse financière. Elle part des déclarations officielles des sociétés
+                    américaines cotées pour en faire des données normalisées et comparables, où plus de quinze
+                    ans de comptes se lisent d'un coup d'œil dans un seul tableau et où chaque chiffre reste
+                    traçable jusqu'à sa source. L'analyse financière n'était pas mon métier : je l'ai apprise de
+                    zéro, jusqu'à en faire un produit.
+                </p>
+                <p>
+                    L'IA est intégrée à toute la chaîne, du développement à la production. Elle rédige les
+                    synthèses de résultats, et un connecteur MCP, référencé dans les annuaires officiels
+                    d'Anthropic et d'OpenAI, rend toute la plateforme interrogeable depuis Claude et ChatGPT.
+                    C'est aussi avec elle que je développe et que j'exploite le produit au quotidien.
+                </p>
+                <p>
+                    Je mets aujourd'hui cette expérience au service de missions data et IA en freelance,
+                    idéalement dans la finance.
+                </p>
+            </section>
+
+            <section>
+                <h2>Expériences</h2>
+
+                <article>
+                    <h3 class="job">
+                        <strong class="company">Before Invest</strong>
+                        <span class="role">Fondateur</span>
+                        <span class="period">janv. 2025 – aujourd'hui</span>
+                    </h3>
+                    <p>
+                        Plateforme d'analyse financière des sociétés américaines cotées, conçue, développée,
+                        mise en production et exploitée seul.
+                    </p>
+                    <ul>
+                        <li>
+                            Moteur d'extraction des données financières directement depuis les documents XBRL
+                            déposés auprès de la SEC, chaque ligne étant conservée telle que publiée par la
+                            société.
+                        </li>
+                        <li>
+                            Unification des libellés et des concepts comptables qui changent d'une année à
+                            l'autre, pour obtenir des séries continues et comparables depuis 2009.
+                        </li>
+                        <li>
+                            Traçabilité complète : chaque chiffre renvoie à sa déclaration d'origine et chaque
+                            ratio affiche sa formule exacte.
+                        </li>
+                        <li>Synthèses de résultats générées par IA, graphiques personnalisés et export Excel.</li>
+                        <li>
+                            Connecteur MCP référencé dans les annuaires officiels d'Anthropic et d'OpenAI : états
+                            financiers, ratios et recherche dans les déclarations, interrogeables depuis Claude
+                            et ChatGPT.
+                        </li>
+                        <li>
+                            Back-end Django et Celery sur PostgreSQL, front-end Svelte, déploiement sur AWS avec
+                            Docker, supervision avec Grafana et Sentry. Développement et exploitation pilotés
+                            avec l'IA au quotidien.
+                        </li>
+                    </ul>
+                    <p class="stack">
+                        Python, Django, Celery, PostgreSQL, XBRL, LLM, MCP, RAG, Svelte, TypeScript, AWS, Docker,
+                        Grafana, Sentry
+                    </p>
+                </article>
+
+                <article>
+                    <h3 class="job">
+                        <strong class="company" style="grid-row: span 2">Capgemini</strong>
+                        <span class="role">Responsable technique</span>
+                        <span class="period">mars 2024 – oct. 2024</span>
+                        <span class="role">Développeur</span>
+                        <span class="period">févr. 2023 – mars 2024</span>
+                    </h3>
+                    <p>
+                        Programme ANEF (Administration Numérique pour les Étrangers de France) du ministère de
+                        l'Intérieur.
+                    </p>
+                    <ul>
+                        <li>
+                            Encadrement de développeurs juniors, sortis d'études ou nouveaux sur le projet :
+                            montée en compétence technique, support sur la résolution d'anomalies et le
+                            développement de nouvelles fonctionnalités.
+                        </li>
+                        <li>
+                            Développement d'une nouvelle fonctionnalité du portail usager (Python Flask,
+                            Angular), permettant aux demandeurs de la nationalité française de modifier les
+                            informations qu'ils ont fournies, avant l'obtention de leur nationalité.
+                        </li>
+                        <li>
+                            Refonte technique d'une téléprocédure existante (demande de nationalité) pour la
+                            rendre conforme au Design System de l'État (systeme-de-design.gouv.fr).
+                        </li>
+                        <li>Chiffrage de la refonte d'une téléprocédure pour assurer sa conformité RGAA.</li>
+                    </ul>
+                    <p class="stack">Python, Flask, Angular, MongoDB, Docker</p>
+                </article>
+
+                <article>
+                    <h3 class="job">
+                        <strong class="company">Alegria.group</strong>
+                        <span class="role">Développeur</span>
+                        <span class="period">août 2022 – janv. 2023</span>
+                    </h3>
+                    <ul>
+                        <li>
+                            Déploiement d'une application web sur AWS via la CI/CD GitLab
+                            (<a href="https://gitlab.com/vlagache/api-aws-ec2">gitlab.com/vlagache/api-aws-ec2</a>).
+                        </li>
+                        <li>Collecte de données automatisée.</li>
+                    </ul>
+                    <p class="stack">Python, GitLab CI, AWS Elastic Beanstalk</p>
+                </article>
+
+                <article>
+                    <h3 class="job">
+                        <strong class="company" style="grid-row: span 2">Onepoint</strong>
+                        <span class="role">Développeur, référent technique</span>
+                        <span class="period">oct. 2020 – juil. 2022</span>
+                        <span class="role">Développeur data / IA, en alternance</span>
+                        <span class="period">févr. 2020 – mai 2021</span>
+                    </h3>
+                    <p>
+                        Développement d'un moteur de recommandation multi-marques et multi-pays pour le groupe
+                        Pierre Fabre, conçu pour fournir à terme des recommandations de produits pour 10 marques
+                        du groupe, dans 70 pays. Deux marques du groupe sont passées en production.
+                    </p>
+                    <ul>
+                        <li>
+                            Conception et implémentation d'une API Python (FastAPI) conteneurisée (Docker),
+                            adossée à PostgreSQL et Elasticsearch, avec 80 % de couverture de tests.
+                        </li>
+                        <li>
+                            Développement d'un simulateur métier sous Streamlit, permettant aux marques de tester
+                            les résultats des moteurs de recommandation avant la mise en production.
+                        </li>
+                        <li>
+                            En alternance : développement back-end et front-end, machine learning, cloud et
+                            recherche sur le MLOps. Co-écriture d'un
+                            <a
+                                href="https://www.groupeonepoint.com/fr/publications/mlops-orchestrer-les-acteurs-les-processus-et-les-outils-pour-passer-du-poc-a-la-production/"
+                                >article sur le MLOps</a
+                            >
+                            après une expérimentation menée en interne.
+                        </li>
+                    </ul>
+                    <p class="stack">Python, FastAPI, Docker, PostgreSQL, Elasticsearch, Streamlit, Azure ML</p>
+                </article>
+            </section>
+
+            <section>
+                <h2>Compétences</h2>
+                <dl>
+                    <dt>Développement</dt>
+                    <dd>Python (Django, FastAPI, Flask, Celery), TypeScript, Svelte, Angular</dd>
+                    <dt>IA</dt>
+                    <dd>LLM, MCP, RAG, développement et exploitation pilotés avec l'IA</dd>
+                    <dt>Finance</dt>
+                    <dd>XBRL, déclarations SEC</dd>
+                    <dt>Données</dt>
+                    <dd>PostgreSQL, Elasticsearch, MongoDB</dd>
+                    <dt>Infrastructure</dt>
+                    <dd>AWS, Docker, GitHub Actions, GitLab CI, Grafana, Sentry</dd>
+                </dl>
+            </section>
+
+            <section class="formations">
+                <h2>Formation et certification</h2>
+                <article>
+                    <h3>
+                        <span><strong>Développeur data / IA</strong> — École IA Microsoft × Simplon, Bordeaux</span>
+                        <span class="period">2019 – 2021</span>
+                    </h3>
+                </article>
+                <article>
+                    <h3>
+                        <span
+                            ><strong>Certification Azure DP-100 : Azure Data Scientist Associate</strong> —
+                            Microsoft</span
+                        >
+                    </h3>
+                </article>
+                <article>
+                    <h3>
+                        <span><strong>Développeur web (RNCP niveau III, bac+2)</strong> — OpenClassrooms</span>
+                        <span class="period">2018 – 2019</span>
+                    </h3>
+                </article>
+            </section>
+
+            <section>
+                <h2>Recommandations</h2>
+                <blockquote>
+                    <p>
+                        « J'ai eu l'opportunité de travailler avec Vincent Lagache au sein de Onepoint pendant
+                        trois ans. Vincent s'est rapidement distingué par son sérieux et son implication dans les
+                        projets qui lui étaient confiés. Il possède en effet un véritable sens des
+                        responsabilités et s'investit toujours avec rigueur dans les tâches qui lui sont
+                        assignées. Il cherche constamment à comprendre en profondeur les technologies et les
+                        processus qu'il utilise, ce qui lui permet de résoudre des problèmes complexes de manière
+                        autonome et réfléchie. Cette approche lui confère une solide maitrise de son
+                        environnement technique et l'amène à proposer des solutions pertinentes. Sa curiosité
+                        intellectuelle, associée à une volonté d'apprendre, en font un collaborateur polyvalent
+                        et qui ne craint pas les sujets nouveaux. Il a le gout de se former en permanence et
+                        rechercher les échanges avec les experts qui l'entourent pour progresser à leur contact.
+                        Enfin, Vincent a fait preuve d'une bonne pédagogie tout au long de notre collaboration. Il
+                        sait partager ses connaissances de manière claire et méthodique, facilitant ainsi la
+                        montée en compétence de ses collègues. Je recommande Vincent pour tout poste où ses
+                        compétences techniques, son sens de l'analyse et sa capacité à s'investir pleinement
+                        seront appréciés. »
+                    </p>
+                    <footer>
+                        —
+                        <a href="https://www.linkedin.com/in/j%C3%A9r%C3%B4me-fillioux-10722586/"
+                            >Jérôme Fillioux</a
+                        >, Leader Architecture &amp; Pilote Pôle R&amp;D, Onepoint
+                    </footer>
+                </blockquote>
+            </section>
+
+            <footer class="page-footer">Mis à jour le __LAST_UPDATE__</footer>
+        </main>
     </body>
 </html>

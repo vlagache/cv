@@ -1,24 +1,19 @@
-import puppeteer from "puppeteer";
+// Ouvre la page servie par `npm run dev` et l'enregistre en PDF dans public/,
+// d'où elle est proposée au téléchargement sur le site.
+import puppeteer from "puppeteer"
 
-const args = process.argv.slice(2);
-const theme = args[0];
-const fileName = `${theme}-cv-vincent-lagache.pdf`;
+const fileName = "cv-vincent-lagache.pdf"
 
-(async () => {
-    const browser = await puppeteer.launch()
-    const page = await browser.newPage()
-    await page.goto("http://localhost:5173/cv/", {
-        waitUntil: "networkidle2",
-    })
+const browser = await puppeteer.launch()
+const page = await browser.newPage()
+await page.goto("http://localhost:5173/cv/", { waitUntil: "networkidle0" })
+await page.evaluate(() => document.fonts.ready)
 
-    await page.pdf({
-        path : `./public/${fileName}`,
-        format: "A4",
-        printBackground: true,
-        scale: 1,
-    })
+await page.pdf({
+    path: `./public/${fileName}`,
+    preferCSSPageSize: true,
+})
 
-    await browser.close()
-})()
+await browser.close()
 
-console.log(`PDF généré : ${fileName}`);
+console.log(`PDF généré : ${fileName}`)
